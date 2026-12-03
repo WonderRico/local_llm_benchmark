@@ -56,6 +56,10 @@ The token generation speed is not relevant here, because it's derived from the b
 
 ## Hall of fame
 
+### update Dec 3rd 2026 - Flint 1.1 40B-A2B
+
+- **Best score** : (98) new winner Flint 1.1 40B-A2B in Q6_K_XL and kv-cache in 16bits
+
 ### update Nov 25th 2026 - a bunch of new models!
 
 - **Best score** : tie : (97) Ling-3.2-air NVFP4 cache BF16 in vLLM (but very verbose, not very token efficient)
