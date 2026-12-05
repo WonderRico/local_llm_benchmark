@@ -56,6 +56,23 @@ The token generation speed is not relevant here, because it's derived from the b
 
 ## Hall of fame
 
+### update Dec 5th 2026 - Qwen4 35B-A3B is here
+
+Huge improvement for this small MoE. It reaches the best scores (97) in xhigh reasoning effort. While being the fastest (up to 600t/s in single slot using basalt engine).
+
+A single RTX5090 should be able to serve it in NVFP4 at maximum speed for single user. And lower VRAM rigs can still serve it at good enough speeds.
+
+For multi users use cases, with a single RTX 6000 Pro (96GB VRAM) you can serve 16 concurrent slots at more than 200k tokens context size each, and reaching average 1300 t/s real tasks decode speed aggregate (80t/s per slot). 
+
+You can even serve 32 slots with a 100k tokens max context size each. (synthetic benchmark measured at 2300t/s aggregated : 71t/s each slot. expect around 50tk/s for real tasks, which is plenty enough)
+
+- **Fastest completion** (max concurrency 4) : (32min) Qwen4 35B-A3B NVFP4 SGLANG
+- **Fastest generation multi user aggregate** (max concurrency 16) : Qwen4 35B-A3B NVFP4 SGLANG -> around 80t/s per slot (benchmark failed at 60% because the rig CPU was overwhelmed by the 16 running coding agents... not the inference engine.)
+- **Fastest generation single user** (max concurrency 1) : Qwen4 35B-A3B NVFP4 BASALT -> up to 600t/s
+
+N.B. Qwen 3.8 Flash Next is still slightly better (specially in efficiency) but the futures Qwen4 variants of larger models will probably dethrone it.
+
+
 ### update Dec 3rd 2026 - Flint 1.1 40B-A2B
 
 - **Best score** : (98) new winner Flint 1.1 40B-A2B in Q6_K_XL and kv-cache in 16bits
