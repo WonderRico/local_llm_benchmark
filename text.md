@@ -56,6 +56,19 @@ The token generation speed is not relevant here, because it's derived from the b
 
 ## Hall of fame
 
+### update Dec 19th 2026 - Muse-Glimmer 1.5 and NemoChonk
+
+Two new models. No new best score (98 still holds), but **Muse-Glimmer 1.5 30B** (NVFP4 + FP8 kv-cache, Basalt engine) sweeps every efficiency record of the table in one go:
+
+- **Fewer number of request** : (975) Muse-Glimmer-1.5-30B NVFP4 FP8 Basalt (low reasoning) for score 74 - previous record was 2099
+- **Most efficient** (lower request count per point scored) : (13.2) same run - previous record was 24
+- **Fewest tokens generated** : (0.18M) same run - previous record was Hy3 (API) at 0.61M
+- **Fastest completion** : (6min30) same run - previous record was 32min
+
+All four are the same run, and it's the *low* reasoning effort one, scoring 74. Push the effort and it gets better but much less spectacular: 78 at medium (15min), 82 at high (41min), 82 again at xhigh (56min). So it caps at 82, which is good and not exceptional. But medium and high are still the cheapest way to 78-82 points I ever measured. For reference the first Muse-Glimmer-30B scored 73-76 too... with close to 9000 requests. The 1.5 refresh does the same score with 5x fewer calls.
+
+**NemoChonk-Nano-95B-A7B-Preview** (MXFP4, Basalt) sets no record either, but it's pleasant: 74 at low and high effort, 77 at max with FP8 kv-cache, 78 at max with INT8 kv-cache. Efficiency stays between 19.5 and 30 requests per point, which is solid for a model carrying 95B of weights. And unlike Muse, it keeps climbing when you let it think.
+
 ### update Dec 5th 2026 - Qwen4 35B-A3B is here
 
 Huge improvement for this small MoE. It reaches the best scores (97) in xhigh reasoning effort. While being the fastest (up to 600t/s in single slot using basalt engine).
